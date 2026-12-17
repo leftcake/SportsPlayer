@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-12-17T08:02:25.874Z",
+  "total": 211,
+  "sports": {
+    "tt": {
+      "count": 111,
+      "categories": {
+        "底板": 75,
+        "胶皮": 36
+      }
+    },
+    "badminton": {
+      "count": 41,
+      "categories": {
+        "手胶": 14,
+        "拍框": 19,
+        "球线": 8
+      }
+    },
+    "tennis": {
+      "count": 33,
+      "categories": {
+        "拍框": 18,
+        "球线": 7,
+        "配件": 8
+      }
+    },
+    "bike": {
+      "count": 5,
+      "categories": {
+        "刹车": 1,
+        "后拨": 1,
+        "牙盘": 1,
+        "链条": 1,
+        "飞轮": 1
+      }
+    },
+    "skate": {
+      "count": 3,
+      "categories": {
+        "Truck桥": 3
+      }
+    },
+    "inline": {
+      "count": 5,
+      "categories": {
+        "轮滑鞋": 5
+      }
+    },
+    "golf": {
+      "count": 4,
+      "categories": {
+        "一号木": 4
+      }
+    },
+    "run": {
+      "count": 4,
+      "categories": {
+        "跑鞋": 4
+      }
+    },
+    "football": {
+      "count": 2,
+      "categories": {
+        "足球鞋": 2
+      }
+    },
+    "snow": {
+      "count": 3,
+      "categories": {
+        "单板": 3
+      }
+    }
+  },
+  "missing": {
+    "prices": 211,
+    "weights": 194
+  },
+  "sourcePolicy": "Official product pages or manufacturer-owned catalogues; image responses validated during collection. Unknown values are null."
+}

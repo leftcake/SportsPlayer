@@ -1,0 +1,175 @@
+.product-photo {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+}
+.multi article h3,
+.multi details p {
+  overflow-wrap: anywhere;
+}
+.labhero,
+.workbench {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.labhero {
+  align-items: center;
+  padding: 20px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+.labhero h1 {
+  font-size: clamp(40px, 4.3vw, 70px);
+  line-height: 1.18;
+}
+.labhero p {
+  max-width: 35em;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.multi button {
+  margin: 4px 5px 4px 0;
+}
+.showcase,
+.gearart,
+.miniart {
+  background-color: var(--grid);
+  background-image: radial-gradient(#77817444 1px, transparent 1px);
+  background-size: 15px 15px;
+  border-radius: 12px;
+}
+.showcase {
+  position: relative;
+  padding: 18px 22px;
+}
+.showcase > svg {
+  width: 100%;
+  height: 260px;
+}
+.showcase small {
+  letter-spacing: 2px;
+}
+.showcase > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+.picked {
+  border-color: var(--red);
+  color: var(--red);
+}
+.sportsgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.miniart svg {
+  height: 115px;
+  width: 100%;
+}
+.miniart {
+  margin-bottom: 15px;
+}
+.gearart svg {
+  width: 100%;
+  max-height: 245px;
+}
+.multi h2 {
+  margin-top: 26px;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.measure {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 15px 0;
+}
+.measure div {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.measure dt {
+  font-size: 12px;
+  color: var(--sub);
+}
+.measure dd {
+  margin: 0;
+  font-weight: 600;
+}
+.survey {
+  max-width: 620px;
+}
+.tablewrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--panel);
+}
+th,
+td {
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.different {
+  background: #949a4920;
+}
+.multi article {
+  min-width: 0;
+}
+.multi a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .bar {
+    gap: 4px;
+  }
+  .sportsgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .labhero,
+  .workbench {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .showcase > svg {
+    height: 190px;
+  }
+  .sportsgrid {
+    grid-template-columns: 1fr;
+  }
+  .sportcard {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 2px 12px;
+  }
+  .sportcard .miniart {
+    grid-row: span 4;
+    align-self: center;
+    margin: 0;
+  }
+  .sportcard h3,
+  .sportcard p {
+    margin: 0;
+  }
+  .sportcard button {
+    justify-self: start;
+  }
+  .formgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bottom {
+    flex-wrap: wrap;
+  }
+}

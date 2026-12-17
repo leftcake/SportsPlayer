@@ -1,0 +1,66 @@
+{
+  "collectedAt": "2026-12-17T07:54:42.623Z",
+  "count": 150,
+  "bySport": {
+    "tt": 112,
+    "badminton": 21,
+    "tennis": 17
+  },
+  "failures": [
+    {
+      "url": "https://www.yonex.com/products/nanoflare-1000z",
+      "sportId": "badminton",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/nanoflare-800-pro",
+      "sportId": "badminton",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/bg80-power-set",
+      "sportId": "badminton",
+      "error": "Invalid product page"
+    },
+    {
+      "url": "https://www.yonex.com/products/wave-grap",
+      "sportId": "badminton",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/ultra-thin-grap",
+      "sportId": "badminton",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/ezone-100l",
+      "sportId": "tennis",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/vcore-100",
+      "sportId": "tennis",
+      "error": "Invalid product page"
+    },
+    {
+      "url": "https://www.yonex.com/products/polytour-air-125-set",
+      "sportId": "tennis",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/wave-grap",
+      "sportId": "tennis",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/ultra-thin-grap",
+      "sportId": "tennis",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.yonex.com/products/vibration-stopper-5",
+      "sportId": "tennis",
+      "error": "HTTP 404"
+    }
+  ]
+}

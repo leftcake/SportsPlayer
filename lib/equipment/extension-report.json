@@ -1,0 +1,50 @@
+{
+  "count": 196,
+  "bySport": {
+    "tt": 111,
+    "badminton": 41,
+    "tennis": 27,
+    "inline": 5,
+    "snow": 3,
+    "run": 4,
+    "bike": 5
+  },
+  "failures": [
+    {
+      "url": "https://www.rollerblade.com/usa/en/men/lifestyle/fitness/macroblade-84",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://www.burton.com/en-us/products/mens-burton-instigator-flat-top-snowboard-106951",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://us.puma.com/us/en/pd/future-8-ultimate-mens-firm-ground-soccer-cleats/108138",
+      "error": "Image HTTP 404"
+    },
+    {
+      "url": "https://us.puma.com/us/en/pd/ultra-5-ultimate-mens-firm-ground-soccer-cleats/107683",
+      "error": "Image HTTP 404"
+    },
+    {
+      "url": "https://us.puma.com/us/en/pd/king-ultimate-fg-ag-mens-soccer-cleats/107563",
+      "error": "Image HTTP 404"
+    },
+    {
+      "url": "https://us.puma.com/us/en/pd/king-ultimate-fg-ag-unisex/108821",
+      "error": "Image HTTP 404"
+    },
+    {
+      "url": "https://bike.shimano.com/en-UK/products/components/pdp.P-PD-R7000.html",
+      "error": "Missing specs"
+    },
+    {
+      "url": "https://bike.shimano.com/en-UK/products/components/pdp.P-FD-R7100.html",
+      "error": "Missing specs"
+    },
+    {
+      "url": "https://bike.shimano.com/en-UK/products/components/pdp.P-BB-RS501.html",
+      "error": "Missing specs"
+    }
+  ]
+}

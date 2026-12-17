@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum DataSource {
+  DEMO_DATA
+  SYSTEM_ESTIMATE
+  MANUFACTURER
+  OFFICIAL_MANUFACTURER
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  VERIFIED
+}
+
+model Sport {
+  id String @id
+  name String
+  color String
+  available Boolean @default(false)
+  categories EquipmentCategory[]
+  products EquipmentProduct[]
+  builds GearBuild[]
+}
+
+model EquipmentCategory {
+  id String @id
+  sportId String
+  label String
+  sport Sport @relation(fields: [sportId], references: [id])
+  products EquipmentProduct[]
+  @@unique([sportId, label])
+}
+
+model EquipmentProduct {
+  id String @id
+  sportId String
+  categoryId String
+  brand String
+  model String
+  nameCN String
+  nameEN String?
+  description String?
+  referencePrice Int?
+  weight Float?
+  specifications Json
+  compatibilityTags Json
+  suitableLevels Json
+  suitableStyles Json
+  imageUrl String?
+  sourceUrl String?
+  dataSource DataSource
+  verificationStatus VerificationStatus
+  lastUpdated DateTime?
+  sport Sport @relation(fields: [sportId], references: [id])
+  category EquipmentCategory @relation(fields: [categoryId], references: [id])
+  variants EquipmentVariant[]
+  @@index([sportId, categoryId])
+  @@index([brand, model])
+}
+
+model EquipmentVariant {
+  id String @id
+  productId String
+  specifications Json
+  product EquipmentProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model GearBuild {
+  id String @id
+  sportId String
+  name String
+  settings Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sport Sport @relation(fields: [sportId], references: [id])
+  items GearBuildItem[]
+  maintenance MaintenanceRecord[]
+}
+
+model GearBuildItem {
+  id String @id
+  buildId String
+  slot String
+  productId String
+  build GearBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  @@index([buildId, slot])
+}
+
+model MaintenanceRecord {
+  id String @id
+  buildId String
+  date DateTime
+  action String
+  next DateTime?
+  notes String?
+  build GearBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
+}
