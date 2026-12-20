@@ -11,8 +11,8 @@ export type SportId =
   | "football"
   | "snow";
 export type SpecificationValue = string | number | null;
-export type DataSource = "Demo Data" | "System Estimate" | "Manufacturer" | "Official Manufacturer";
-export type VerificationStatus = "Unverified" | "Verified";
+export type DataSource = "Demo Data" | "System Estimate" | "Manufacturer" | "Official Manufacturer" | "Manual" | "Community";
+export type VerificationStatus = "Unverified" | "Verified" | "Official" | "Community Submitted" | "System Estimated" | "Demo";
 export interface SpecificationDefinition {
   label: string;
   options: string[];

@@ -16,6 +16,7 @@ import { emptyStore, loadStore, addComparison } from "../../lib/sports/storage";
 import type { GearBuild, SportId } from "../../lib/sports/domain";
 import "./platform.css";
 import { sportPath } from "../../lib/sports/routes";
+import { refreshCatalog, offers } from "../../lib/catalog/client";
 const nav = [
   ["lab", "首页"],
   ["sports", "装备配置器"],
@@ -38,6 +39,7 @@ export default function PlatformWorkspace({
     [paused, Pause] = useState(false),
     [category, K] = useState("全部"),
     [search, F] = useState(""),
+    [limit, Limit] = useState(40),
     [msg, M] = useState(""),
     [dark, D] = useState(false);
   useEffect(() => {
@@ -58,6 +60,7 @@ export default function PlatformWorkspace({
       window.scrollTo(0, 0);
     }
     change();
+    refreshCatalog().then(() => U(loadStore(localStorage))).catch(() => {});
     try {
       U(loadStore(localStorage));
       D(localStorage.getItem("pl.v1.dark") === "true");
@@ -393,6 +396,7 @@ export default function PlatformWorkspace({
               已收录 {products.length}{" "}
               款真实器材。每款可查看官网规格、图片和来源；未公布字段显示“暂无数据”。
             </p>
+            <p><a href="/admin">管理员数据维护</a></p>
             <div className="filters">
               {sports.map((s) => (
                 <button key={s.id} onClick={() => K(s.name)}>
@@ -420,27 +424,23 @@ export default function PlatformWorkspace({
               {products
                 .filter(
                   (p) =>
-                    p.verificationStatus === "Verified" &&
-                    !!p.sourceUrl &&
-                    !!p.imageUrl &&
                     (category === "全部" ||
                       sportById(p.sportId).name === category) &&
                     (p.brand + p.model + p.categoryId)
                       .toLowerCase()
                       .includes(search.toLowerCase()),
                 )
+                .slice(0, limit)
                 .map((p) => (
                   <article key={p.id}>
-                    <ProductPhoto src={p.imageUrl!} name={p.model} />
+                    {p.imageUrl ? <ProductPhoto src={p.imageUrl} name={p.model} /> : <div className="miniart">暂无产品图片</div>}
                     <small>
                       {sportById(p.sportId).name} / {p.categoryId}
                     </small>
                     <h3>{p.model}</h3>
+                    <a href={"/equipment/" + encodeURIComponent(p.id)}>查看器材详情与报价 ↗</a>
                     <p>
-                      {p.brand} ·{" "}
-                      {p.referencePrice === null
-                        ? "暂无价格"
-                        : `¥${p.referencePrice}`}
+                      {p.brand} · {offers.filter(o => o.equipmentId === p.id).length} 条商家报价
                     </p>
                     <small>
                       {p.dataSource} · {p.verificationStatus}
@@ -469,16 +469,17 @@ export default function PlatformWorkspace({
                           {k} · {v ?? "暂无数据"}
                         </p>
                       ))}
-                      <p>核验日期 · {p.lastUpdated}</p>
+                      <p>更新日期 · {p.lastUpdated || "待验证"}</p>
                     </details>
                     {p.sourceUrl && (
                       <a href={p.sourceUrl} target="_blank" rel="noreferrer">
-                        查看制造商来源 ↗
+                        查看资料来源 ↗
                       </a>
                     )}
                   </article>
                 ))}
             </div>
+            {limit < products.length && <button onClick={() => Limit(limit + 40)}>显示更多</button>}
           </>
         )}
         {route === "versus" && (

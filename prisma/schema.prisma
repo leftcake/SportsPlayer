@@ -100,3 +100,52 @@ model MaintenanceRecord {
   notes String?
   build GearBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
 }
+
+// Catalog overrides retain the original bundled catalog as a read-only baseline.
+model CatalogEntry {
+  id        String   @id
+  payload   Json
+  active    Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model MerchantOffer {
+  id                 String   @id
+  equipmentId        String
+  platform           String
+  merchantName       String
+  productUrl         String
+  price              Float?
+  priceType          String
+  shippingIncluded   String
+  checkedAt          DateTime
+  dataSource         String
+  verificationStatus String
+  active             Boolean  @default(true)
+  @@index([equipmentId, checkedAt])
+}
+
+model OfferPriceHistory {
+  id        String   @id @default(cuid())
+  offerId   String
+  price     Float?
+  checkedAt DateTime
+  @@index([offerId, checkedAt])
+}
+
+model CatalogCorrection {
+  id          String   @id @default(cuid())
+  equipmentId String
+  message     String
+  status      String   @default("Pending")
+  createdAt   DateTime @default(now())
+}
+
+model CatalogAudit {
+  id        String   @id @default(cuid())
+  action    String
+  targetId  String
+  previous  Json?
+  next      Json?
+  createdAt DateTime @default(now())
+}

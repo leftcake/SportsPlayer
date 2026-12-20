@@ -123,7 +123,23 @@ export default function Page() {
     window.scrollTo(0, 0);
   }
   function set<K extends keyof Build>(k: K, v: Build[K]) {
-    B({ ...b, [k]: v });
+    const next = { ...b, [k]: v };
+    if (b[k] !== v && ["blade", "front", "back", "tape", "handle", "gap"].includes(k)) {
+      next.actual = 0;
+      if (k === "blade" || k === "front" || k === "back") {
+        const index = ["blade", "front", "back"].indexOf(k);
+        next.masses = b.masses.map((mass, i) => i === index ? 0 : mass);
+        if (k === "front") { next.frontHardness = ""; next.frontThickness = ""; }
+        if (k === "back") { next.backHardness = ""; next.backThickness = ""; }
+        next.date = "";
+        next.notes = "";
+      }
+    }
+    B(next);
+  }
+  function updateUsage(id: string, patch: Partial<Pick<Build, "actual" | "date" | "notes">>) {
+    S(saved.map(item => item.id === id ? { ...item, ...patch } : item));
+    if (editing === id) B({ ...b, ...patch });
   }
   function edit(v: Build, id = "") {
     B({ ...v });
@@ -173,10 +189,14 @@ export default function Page() {
       <h3>
         <SlidersHorizontal size={17} /> 球员档案
       </h3>
+      <p>按自己的打法填写。档案用于智能推荐，修改档案不会自动更换当前器材。</p>
       {select("握拍方式", b.grip, ["横拍", "直拍"], (v) =>
         B({
           ...b,
           grip: v,
+          actual: 0,
+          date: "", notes: "",
+          masses: [0, b.masses[1], b.masses[2]],
           handle: v === "横拍" ? "FL" : "CS",
           blade:
             v === "直拍" && !find(b.blade)?.handleTypes.includes("CS")
@@ -231,6 +251,7 @@ export default function Page() {
           onChange={(e) => set("limit", +e.target.value)}
         />
       </label>
+      <Button onClick={() => go(2)}>查看个性化推荐</Button>
     </section>
   );
   function summary(v: Build) {
@@ -693,8 +714,9 @@ export default function Page() {
                     <Button onClick={() => picker(i)}>更换</Button>
                     <Button onClick={() => set(s, "")}>移除</Button>
                   </div>
+                  <details><summary>可选 · 已称量此部件</summary>
                   <label>
-                    实测克数
+                    部件实测重量 g（胶皮裁剪后）
                     <input
                       type="number"
                       min="0"
@@ -709,6 +731,7 @@ export default function Page() {
                       }
                     />
                   </label>
+                  </details>
                 </div>
               ))}
               <label>
@@ -730,21 +753,13 @@ export default function Page() {
               </h3>
               <p>
                 {est.range} · 低置信度{" "}
-                {est.weight > b.limit ? "超出重量目标" : ""}
+                {est.effectiveWeight != null && est.effectiveWeight > b.limit ? "超出重量目标" : ""}
               </p>
               {b.grip === "直拍" && <p>直拍请结合腕部负担检查整拍重量。</p>}
-              {(["name", "date", "actual", "notes"] as const).map((k, i) => (
-                <label key={k}>
-                  {["配置名称", "胶皮安装日期", "整拍实测克数", "使用体验"][i]}
-                  <input
-                    type={["text", "date", "number", "text"][i]}
-                    value={b[k]}
-                    onChange={(e) =>
-                      set(k, k === "actual" ? +e.target.value : e.target.value)
-                    }
-                  />
-                </label>
-              ))}
+              <label>配置名称
+                <input value={b.name} onChange={e => set("name", e.target.value)} />
+              </label>
+              <p>装拍后的实测重量、安装日期和体验可在保存后到「我的球拍」记录。</p>
               <Button className="primary" onClick={save}>
                 保存配置
               </Button>
@@ -876,7 +891,22 @@ export default function Page() {
                   <Bookmark size={18} />
                   <h3>{v.name}</h3>
                   {summary(v)}
-                  <p>{v.notes}</p>
+                  <details>
+                    <summary>使用记录</summary>
+                    <p>完成装拍后填写，记录保存在当前浏览器。</p>
+                    <label>整拍实测重量 g
+                      <input type="number" min="0" step="0.1" value={v.actual || ""}
+                        onChange={e => updateUsage(v.id, { actual: Math.max(0, Number(e.target.value)) })} />
+                    </label>
+                    <label>胶皮安装日期
+                      <input type="date" value={v.date || ""} onChange={e => updateUsage(v.id, { date: e.target.value })} />
+                    </label>
+                    <label>使用体验
+                      <textarea value={v.notes || ""} placeholder="例如正手偏硬、反手容易借力"
+                        onChange={e => updateUsage(v.id, { notes: e.target.value })} />
+                    </label>
+                    <small>修改后自动保存到本机。</small>
+                  </details>
                   {!!v.history?.length && (
                     <details>
                       <summary>历史配置（{v.history.length}）</summary>
@@ -942,3 +972,6 @@ export default function Page() {
     </>
   );
 }
+
+
+

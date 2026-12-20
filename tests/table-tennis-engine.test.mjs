@@ -20,6 +20,12 @@ test("traditional penhold prioritizes front rubber within budget", () => {
   assert.equal(estimate(b).priceComplete, false);
 });
 test("missing database weights and prices remain visibly unknown", () => {
-  assert.match(estimate(initial).range, /暂无数据/);
+  assert.match(estimate(initial).range, /暂无完整重量资料/);
   assert.equal(estimate(initial).priceComplete, false);
+});
+
+test("measured racket weight takes precedence for weight limits", () => {
+  const result = estimate({ ...initial, actual: 183 });
+  assert.equal(result.effectiveWeight, 183);
+  assert.match(result.range, /183 g/);
 });

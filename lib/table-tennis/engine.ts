@@ -55,11 +55,12 @@ export function estimate(b: Build) {
     parts,
     price: parts.reduce((a, p) => a + (p?.referencePrice || 0), b.tape ? 8 : 0),
     weight,
+    effectiveWeight: b.actual > 0 ? b.actual : (parts.every((p, i) => !p || b.masses[i] > 0 || p.averageWeight !== null) && ![b.blade, b.front, b.back].some(id => id && !find(id)) ? weight : null),
     range: b.actual
       ? b.actual + " g（实测）"
       : parts.some((p, i) => p && !b.masses[i] && p.averageWeight === null) ||
           [b.blade, b.front, b.back].some((id) => id && !find(id))
-        ? "暂无数据，请填写实测重量"
+        ? "暂无完整重量资料"
         : Math.max(0, weight - uncertainty) +
           "–" +
           (weight + uncertainty) +
@@ -144,5 +145,9 @@ export function recommend(b: Build, tier: number): Build {
     frontThickness: "",
     backThickness: "",
     actual: 0,
+    date: "", notes: "",
   };
 }
+
+
+

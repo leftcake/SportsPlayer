@@ -1,5 +1,27 @@
 # PaddleLab 运动装备实验室
 
+## 器材资料与报价管理
+
+网站保留内置器材目录作为初始资料。配置 PostgreSQL 后，管理员可在
+`/admin` 编辑或停用器材、导入器材及商家报价 CSV、审核纠错、
+查看修改记录并导出或恢复管理数据。器材详情使用 `/equipment/{id}`，
+显示独立报价、检查日期和购买入口。无数据库时配置器仍可使用内置资料，
+管理、纠错及备份功能需要数据库。
+
+部署前设置环境变量 `DATABASE_URL` 和足够长的随机 `CATALOG_ADMIN_TOKEN`。
+令牌仅由服务器验证，在管理页面输入。请勿提交令牌或数据库密码。
+现有数据库请先备份并审查 `prisma/migrations/202612200001_catalog_management/migration.sql`，
+再通过 Prisma 的迁移流程应用。已有未纳入迁移历史的数据库需先完成基线登记。
+开发用全新数据库可运行 `npx prisma db push` 和 `npx prisma generate`。
+管理页导出的是目录覆盖、报价、价格历史、纠错及审计记录。完整数据库备份仍需
+PostgreSQL 备份工具，内置目录和图片地址随项目文件备份。
+
+CSV 模板可从管理页下载。器材的 `specifications` 为 JSON 对象，
+CSV 中按标准规则用双引号包裹并转义。缺失重量和报价留空。
+报价需要唯一的 `id`、关联的 `equipmentId`、有效商品网址和 ISO 检查日期。
+`shippingIncluded` 使用 Yes、No 或 Unknown。请人工核对来源及图片使用授权。
+商家价格会变化，报价仅供参考。首次导入前建议先导出备份。
+
 多运动装备配置、适配、比较和维护平台。使用 Next.js App Router、TypeScript、SVG 与本地存储。需要 Node.js 22.13 或更高版本。
 
 ## 安装和运行
